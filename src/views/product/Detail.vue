@@ -1,11 +1,30 @@
 <template>
     <div>
-        <h1>Detail page</h1>
+        <div id="page-wrap">
+            <div id="img-wrap">
+                <img :src="porductItem.imageUrl" alt="">
+            </div>
+            <div id="product-details">
+                <h1>{{ porductItem.name }}</h1>
+                <h3 id="price">Rp.{{ porductItem.price }}</h3>
+                <p>Rating: {{ porductItem.averageRating }}</p>
+                <button id="add-to-cart">Add to Cart</button>
+                <p>{{ porductItem.description }}</p>
+            </div>
+        </div>
     </div>
 </template>
 
 <script setup>
+import { products } from '@/data-seed';
+import { computed, ref } from 'vue';
+import { useRoute } from 'vue-router';
 
+const productList = ref(products)
+const route = useRoute()
+const porductItem = computed(() => {
+    return productList.value.find(item => item.id === route.params.id)
+})
 </script>
 
 <style scoped>
