@@ -1,16 +1,14 @@
-<script setup>
-import { RouterView } from 'vue-router';
-</script>
-
 <template>
   <div id="app">
-    <div id="nav">
-      <RouterLink :to="{ name: 'product' }">Product</RouterLink> |
-      <RouterLink :to="{ name: 'cart' }">Cart</RouterLink>
-    </div>
+    <Navbar />
     <RouterView />
   </div>
 </template>
+
+<script setup>
+import { RouterView } from 'vue-router';
+import Navbar from './components/Navbar.vue';
+</script>
 
 <style>
 * {

@@ -1,6 +1,6 @@
 <template>
     <div>
-        <div id="page-wrap">
+        <div id="page-wrap" v-if="porductItem">
             <div id="img-wrap">
                 <img :src="porductItem.imageUrl" alt="">
             </div>
@@ -12,6 +12,7 @@
                 <p>{{ porductItem.description }}</p>
             </div>
         </div>
+        <NotFound v-else />
     </div>
 </template>
 
@@ -19,12 +20,13 @@
 import { products } from '@/data-seed';
 import { computed, ref } from 'vue';
 import { useRoute } from 'vue-router';
+import NotFound from '@/views/errors/404.vue'
 
-const productList = ref(products)
-const route = useRoute()
+const productList = ref(products);
+const route = useRoute();
 const porductItem = computed(() => {
     return productList.value.find(item => item.id === route.params.id)
-})
+});
 </script>
 
 <style scoped>

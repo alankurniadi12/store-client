@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import Product from '@/views/product/Index.vue'
 import ProductDetail from '@/views/product/Detail.vue'
 import Cart from '@/views/cart/Index.vue'
+import NotFound from '@/views/errors/404.vue'
 
 
 const router = createRouter({
@@ -20,8 +21,13 @@ const router = createRouter({
     { path: '/cart',
       name: 'cart',
       component: Cart
+    },
+    {
+      path: '/:pathMatch(.*)*',
+      name: 'not-found',
+      component: NotFound
     }
-  ],
-})
+  ]
+});
 
 export default router
